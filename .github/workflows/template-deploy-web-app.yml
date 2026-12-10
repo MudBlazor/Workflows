@@ -55,7 +55,7 @@ on:
         required: false
 
 env:
-  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+  NUGET_PACKAGES: ${{ runner.temp }}/.nuget/packages
 
 jobs:
   deploy:
@@ -73,8 +73,8 @@ jobs:
       - name: Cache NuGet packages
         uses: actions/cache@v6
         with:
-          key: ${{ inputs.checkout-repository }}-nuget-${{ hashFiles('**/*.csproj', '**/Directory.Packages.props', '**/Directory.Build.props', '**/global.json') }}
-          restore-keys: ${{ inputs.checkout-repository }}-nuget-
+          key: ${{ inputs.checkout-repository }}-nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/Directory.Packages.props', '**/Directory.Build.props', '**/Directory.Build.targets', '**/packages.lock.json', '**/global.json') }}
+          restore-keys: ${{ inputs.checkout-repository }}-nuget-${{ runner.os }}-
           path: ${{ env.NUGET_PACKAGES }}
 
       - name: Generate UUID

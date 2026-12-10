@@ -32,7 +32,7 @@ on:
         default: './src'
 
 env:
-  NUGET_PACKAGES: ${{ github.workspace }}/.nuget/packages
+  NUGET_PACKAGES: ${{ runner.temp }}/.nuget/packages
 
 jobs:
   code-quality-check:
@@ -49,8 +49,8 @@ jobs:
       - name: Cache NuGet packages
         uses: actions/cache@v6
         with:
-          key: ${{ github.repository }}-nuget-${{ hashFiles('**/*.csproj', '**/Directory.Packages.props', '**/Directory.Build.props', '**/global.json') }}
-          restore-keys: ${{ github.repository }}-nuget-
+          key: ${{ github.repository }}-nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/Directory.Packages.props', '**/Directory.Build.props', '**/Directory.Build.targets', '**/packages.lock.json', '**/global.json') }}
+          restore-keys: ${{ github.repository }}-nuget-${{ runner.os }}-
           path: ${{ env.NUGET_PACKAGES }}
 
       - name: Setup dotnet version
@@ -90,8 +90,8 @@ jobs:
       - name: Restore NuGet cache
         uses: actions/cache/restore@v6
         with:
-          key: ${{ github.repository }}-nuget-${{ hashFiles('**/*.csproj', '**/Directory.Packages.props', '**/Directory.Build.props', '**/global.json') }}
-          restore-keys: ${{ github.repository }}-nuget-
+          key: ${{ github.repository }}-nuget-${{ runner.os }}-${{ hashFiles('**/*.csproj', '**/Directory.Packages.props', '**/Directory.Build.props', '**/Directory.Build.targets', '**/packages.lock.json', '**/global.json') }}
+          restore-keys: ${{ github.repository }}-nuget-${{ runner.os }}-
           path: ${{ env.NUGET_PACKAGES }}
 
       - name: Setup dotnet version
