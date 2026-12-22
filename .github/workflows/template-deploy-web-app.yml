@@ -3,6 +3,11 @@ name: template-deploy-web-app
 on:
   workflow_call:
     inputs:
+      mudblazor-version:
+        description: 'Exact MudBlazor NuGet version for TryMudBlazor (optional)'
+        required: false
+        type: string
+        default: ''
       dotnet-version:
         description: 'dotnet version to install'
         required: false
@@ -83,12 +88,33 @@ jobs:
           dotnet-version: ${{ inputs.dotnet-version }}
           dotnet-quality: ${{ inputs.dotnet-quality }}
 
+      - name: Require MudBlazor version for TryMudBlazor
+        if: ${{ inputs.web-app-name == 'trymudblazor' && inputs.mudblazor-version == '' }}
+        run: |
+          echo "::error::TryMudBlazor deployments require an exact mudblazor-version."
+          exit 1
+
       - name: Publish
+        env:
+          MudBlazorVersion: ${{ inputs.mudblazor-version }}
         run: dotnet publish ${{ inputs.project-directory }} -c Release --runtime win-x64 --self-contained -o ${{ inputs.web-app-name }}
 
       - name: Second Publish
         if: ${{ inputs.second-project-directory }}
+        env:
+          MudBlazorVersion: ${{ inputs.mudblazor-version }}
         run: dotnet publish ${{ inputs.second-project-directory }} -c Release --runtime win-x64 --self-contained -o ${{ inputs.web-app-name }}
+
+      - name: Verify MudBlazor version
+        if: ${{ inputs.mudblazor-version != '' }}
+        env:
+          EXPECTED_VERSION: ${{ inputs.mudblazor-version }}
+          PUBLISH_DIR: ${{ inputs.web-app-name }}
+        run: |
+          jq -e --arg v "MudBlazor/${EXPECTED_VERSION}" '.libraries[$v] != null' "${PUBLISH_DIR}/TryMudBlazor.Server.deps.json" >/dev/null || {
+            echo "::error::Published TryMudBlazor did not resolve MudBlazor ${EXPECTED_VERSION}."
+            exit 1
+          }
 
       - name: Create zip package
         run: (cd ${{ inputs.web-app-name }} && zip -r ../${{ inputs.web-app-name }}.zip .)
