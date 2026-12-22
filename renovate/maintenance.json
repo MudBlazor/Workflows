@@ -1,0 +1,36 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "timezone": "Etc/UTC",
+  "schedule": [
+    "* 1-4 * * 6"
+  ],
+  "lockFileMaintenance": {
+    "schedule": [
+      "* 1-4 * * 6"
+    ]
+  },
+  "vulnerabilityAlerts": {
+    "automerge": false,
+    "addLabels": [
+      "security"
+    ]
+  },
+  "major": {
+    "dependencyDashboardApproval": true
+  },
+  "packageRules": [
+    {
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest",
+        "pin",
+        "pinDigest"
+      ],
+      "groupName": "GitHub Actions"
+    }
+  ]
+}
