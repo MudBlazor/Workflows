@@ -12,8 +12,7 @@
         "src/MudBlazor.UnitTests.Docs/MudBlazor.UnitTests.Docs.csproj",
         "src/MudBlazor.UnitTests.Analyzers/MudBlazor.UnitTests.Analyzers.csproj",
         "src/Try.Tests/Try.Tests.csproj",
-        "test/MudBlazor.FontIcons.Tests/MudBlazor.FontIcons.Tests.csproj",
-        "test/MudBlazor.Translations.Tests/MudBlazor.Translations.Tests.csproj"
+        "test/MudBlazor.FontIcons.Tests/MudBlazor.FontIcons.Tests.csproj"
       ],
       "matchPackageNames": [
         "bunit",

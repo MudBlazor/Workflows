@@ -4,19 +4,14 @@
   "schedule": [
     "* 1-4 * * 6"
   ],
+  "prHourlyLimit": 10,
   "lockFileMaintenance": {
     "schedule": [
       "* 1-4 * * 6"
     ]
   },
   "vulnerabilityAlerts": {
-    "automerge": false,
-    "addLabels": [
-      "security"
-    ]
-  },
-  "major": {
-    "dependencyDashboardApproval": true
+    "automerge": false
   },
   "packageRules": [
     {
