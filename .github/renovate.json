@@ -6,5 +6,20 @@
   ],
   "enabledManagers": [
     "github-actions"
+  ],
+  "packageRules": [
+    {
+      "description": "Require dashboard approval for major Azure deployment action updates so they can be tested intentionally against staging and production",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "/^azure\\//i"
+      ],
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "dependencyDashboardApproval": true
+    }
   ]
 }
