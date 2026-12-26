@@ -5,12 +5,12 @@
   ],
   "timezone": "Etc/UTC",
   "schedule": [
-    "* 1-4 * * 6"
+    "* * * * 6"
   ],
   "prHourlyLimit": 10,
   "lockFileMaintenance": {
     "schedule": [
-      "* 1-4 * * 6"
+      "* * * * 6"
     ]
   },
   "vulnerabilityAlerts": {
